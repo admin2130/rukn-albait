@@ -1,0 +1,16 @@
+{
+  "name": "rukn-albayt",
+  "version": "1.0.0",
+  "description": "ركن البيت - متجر أجهزة منزلية (جديد ومستعمل) مع لوحة إدارة ومحاسبة",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0 <25"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.mjs && node test/extras.test.mjs"
+  },
+  "dependencies": {}
+}

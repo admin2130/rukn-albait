@@ -1,0 +1,33 @@
+# إعداد Render (Blueprint). يحتاج خطة مدفوعة لأن القرص الدائم لا يعمل على الخطة المجانية Free.
+# الاستخدام: في Render اضغط New ثم Blueprint واختر هذا المستودع.
+services:
+  - type: web
+    name: rukn-albayt
+    runtime: node
+    plan: starter            # لا تغيّرها إلى free: بيانات المتجر تنمسح بدون قرص دائم
+    buildCommand: "true"     # المشروع بدون مكتبات خارجية، لا يحتاج بناء
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: STORE_TZ
+        value: Asia/Riyadh
+      - key: SEED_DEMO
+        value: "0"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD      # يطلبها Render منك عند الإنشاء (8 أحرف فأكثر)
+        sync: false
+      # الدفع الإلكتروني (اختياري، يبقى مطفأ حتى تضيف القيمتين وتفعّله من لوحة الإدارة)
+      - key: PUBLIC_URL          # رابط موقعك، مثل https://rukn-albayt.onrender.com
+        sync: false
+      - key: MOYASAR_SECRET_KEY  # المفتاح السري من لوحة ميسر (sk_test_ للتجربة أو sk_live_ للحقيقي)
+        sync: false
+    disk:
+      name: rukn-data
+      mountPath: /var/data
+      sizeGB: 1
